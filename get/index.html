@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Terraforge — Free on iPhone & Android</title>
+    <meta name="description" content="Combine elements. Discover everything. Terraforge is free on iPhone and Android.">
+    <meta property="og:title" content="Get Terraforge — Free on iPhone & Android">
+    <meta property="og:description" content="Combine elements. Discover everything.">
+    <meta property="og:image" content="https://joamafer.github.io/terraforge-support/images/app-icon.png">
+    <link rel="icon" href="../images/app-icon.png" type="image/png">
+    <script>
+        // One link for every channel (YouTube, social): phones go straight to their store.
+        // ?src=youtube is passed to Google Play as the install referrer, so Play Console
+        // shows where installs came from.
+        (function () {
+            var src = new URLSearchParams(location.search).get("src") || "web";
+            var ua = navigator.userAgent || "";
+            var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+            var play = "https://play.google.com/store/apps/details?id=com.joamafer.terraforge&referrer=" +
+                encodeURIComponent("utm_source=" + src + "&utm_medium=link");
+            var appStore = "https://apps.apple.com/app/id6759879809";
+            window.TF_LINKS = { play: play, appStore: appStore };
+            if (ios) location.replace(appStore);
+            else if (/Android/.test(ua)) location.replace(play);
+        })();
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            background: radial-gradient(900px 600px at 50% 30%, rgba(139,92,246,0.18), transparent 70%), #0A0814;
+            color: #f0eff4; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+            text-align: center; padding: 32px;
+        }
+        img.icon { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
+        h1 { margin-top: 24px; font-size: 32px; font-weight: 800; }
+        p { margin-top: 8px; color: #8a8899; font-size: 17px; }
+        .tag { color: #D4A03C; font-style: italic; font-weight: 700; }
+        .badges { margin-top: 32px; display: flex; gap: 16px; justify-content: center; align-items: center; flex-wrap: wrap; }
+        .badges img { height: 52px; display: block; }
+        .badges .play img { height: 77px; margin: -12px; }
+    </style>
+</head>
+<body>
+    <main>
+        <img class="icon" src="../images/app-icon.png" alt="Terraforge icon">
+        <h1>Terraforge</h1>
+        <p>Combine elements. <span class="tag">Discover everything.</span></p>
+        <p>Free on iPhone &amp; Android</p>
+        <div class="badges">
+            <a id="appstore" href="https://apps.apple.com/app/id6759879809"><img src="../images/app-store-badge.svg" alt="Download on the App Store"></a>
+            <a id="play" class="play" href="https://play.google.com/store/apps/details?id=com.joamafer.terraforge"><img src="../images/google-play-badge.png" alt="Get it on Google Play"></a>
+        </div>
+    </main>
+    <script>document.getElementById("play").href = window.TF_LINKS.play;</script>
+</body>
+</html>
